@@ -3882,6 +3882,26 @@ div[data-reka-menu-content][role="menu"]
     color: inherit !important;
 }
 
+/* Unraid 7.4 header version - normal and interactive states */
+#UnraidHeader .header-version-trigger {
+    color: #999999 !important;
+    text-decoration: none !important;
+}
+
+#UnraidHeader .header-version-trigger:is(
+    :hover,
+    :focus-visible,
+    [data-state="open"]
+) {
+    color: #dc9b66 !important;
+    text-decoration: underline !important;
+}
+
+#UnraidHeader .header-version-trigger svg,
+#UnraidHeader .header-version-trigger svg * {
+    color: inherit !important;
+}
+
 /* Header OS version trigger - hover / focus */
 unraid-header-os-version
 span[role="button"]:is(
@@ -3971,7 +3991,8 @@ a[aria-label="View on Docs"]:hover::after {
    ========================================================== */
 
 /* Header logo row */
-unraid-header-os-version > div {
+unraid-header-os-version > div,
+#UnraidHeader .uh-logo-block {
     display: grid !important;
     grid-template-columns: max-content max-content !important;
     grid-template-rows: auto !important;
@@ -3986,7 +4007,8 @@ unraid-header-os-version > div {
 
 /* Logo group */
 unraid-header-os-version
-a[href="https://unraid.net"] {
+a[href="https://unraid.net"],
+#UnraidHeader .uh-logo-block > a[href="https://unraid.net"] {
     grid-column: 1 !important;
     grid-row: 1 !important;
     display: flex !important;
@@ -3999,7 +4021,8 @@ a[href="https://unraid.net"] {
 /* Storage icon */
 unraid-header-os-version
 a[href="https://unraid.net"]
-.topa-storage-icon {
+.topa-storage-icon,
+#UnraidHeader .uh-logo-block .topa-storage-icon {
     width: 48px !important;
     height: 48px !important;
     flex: 0 0 48px !important;
@@ -4009,6 +4032,8 @@ a[href="https://unraid.net"]
 /* Original Unraid logo */
 unraid-header-os-version
 a[href="https://unraid.net"]
+> :is(svg:not(.topa-storage-icon), img),
+#UnraidHeader .uh-logo-block a[href="https://unraid.net"]
 > :is(svg:not(.topa-storage-icon), img) {
     width: 190px !important;
     max-height: none !important;
@@ -4018,7 +4043,8 @@ a[href="https://unraid.net"]
 
 /* Version information to the right of the logo */
 unraid-header-os-version
-a[href="https://unraid.net"] + div {
+a[href="https://unraid.net"] + div,
+#UnraidHeader .uh-logo-block > .uh-version {
     grid-column: 2 !important;
     grid-row: 1 !important;
     width: max-content !important;
@@ -4033,12 +4059,14 @@ span[role="button"][title="Versionsinformationen"] {
 
 /* Remove the former logo-only underline */
 unraid-header-os-version
-a[href="https://unraid.net"]::after {
+a[href="https://unraid.net"]::after,
+#UnraidHeader .uh-logo-block > a[href="https://unraid.net"]::after {
     display: none !important;
 }
 
 /* Accent line from Unraid logo to OS version */
-unraid-header-os-version > div::after {
+unraid-header-os-version > div::after,
+#UnraidHeader .uh-logo-block::after {
     content: "" !important;
     position: absolute !important;
     left: 54px !important;
@@ -6889,3 +6917,18 @@ body.dark .unapi [role="dialog"][data-state="open"].bg-background.max-w-3xl.over
 }
 
 /* TOPA-LE API KEY DIALOG – END */
+
+/* ==========================================================
+   Legacy Unraid header - compact vertical alignment
+   Unraid 7.3.x and earlier
+   ========================================================== */
+
+body:has(unraid-header-os-version) header:has(unraid-header-os-version) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+body:has(unraid-header-os-version) unraid-header-os-version {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}

@@ -284,118 +284,123 @@ document.addEventListener('DOMContentLoaded', function () {
    ========================================================== */
 
 (function topaHeaderStorageIcon() {
-    const selector =
-        'unraid-header-os-version[data-vue-mounted="true"] ' +
-        'a[href="https://unraid.net"]';
+    /*
+     * Support the legacy Vue header and the Unraid 7.4 header.
+     * Keep the original storage icon for both implementations.
+     */
+    const selector = [
+        'unraid-header-os-version[data-vue-mounted="true"] a[href="https://unraid.net"]',
+        '#UnraidHeader .uh-logo-block a[href="https://unraid.net"]'
+    ].join(', ');
 
     function installStorageIcon() {
-        const link = document.querySelector(selector);
+        const links = document.querySelectorAll(selector);
 
-        if (!link) {
-            return false;
+        for (const link of links) {
+            if (link.querySelector('.topa-storage-icon')) {
+                continue;
+            }
+
+            const logo = link.querySelector(
+                ':scope > img, :scope > svg:not(.topa-storage-icon)'
+            );
+
+            if (!logo) {
+                continue;
+            }
+
+            const icon = document.createElementNS(
+                'http://www.w3.org/2000/svg',
+                'svg'
+            );
+
+            icon.setAttribute('class', 'topa-storage-icon');
+            icon.setAttribute('viewBox', '0 0 48 48');
+            icon.setAttribute('aria-hidden', 'true');
+            icon.setAttribute('focusable', 'false');
+
+            icon.innerHTML = `
+                <defs>
+                    <linearGradient
+                        id="topa-header-storage-gradient"
+                        x1="5"
+                        y1="43"
+                        x2="43"
+                        y2="5"
+                        gradientUnits="userSpaceOnUse">
+                        <stop offset="0" stop-color="#e32929"></stop>
+                        <stop offset="1" stop-color="#ff8d30"></stop>
+                    </linearGradient>
+                </defs>
+
+                <g
+                    fill="none"
+                    stroke="url(#topa-header-storage-gradient)"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <ellipse cx="24" cy="10" rx="16" ry="6"></ellipse>
+
+                    <path d="
+                        M8 10v10
+                        c0 3.3 7.2 6 16 6
+                        s16-2.7 16-6V10
+                    "></path>
+
+                    <path d="
+                        M8 20v10
+                        c0 3.3 7.2 6 16 6
+                        s16-2.7 16-6V20
+                    "></path>
+
+                    <path d="
+                        M8 30v8
+                        c0 3.3 7.2 6 16 6
+                        s16-2.7 16-6v-8
+                    "></path>
+                </g>
+            `;
+
+            link.insertBefore(icon, logo);
         }
-
-        if (link.querySelector('.topa-storage-icon')) {
-            return true;
-        }
-
-        const logo = link.querySelector(':scope > img, :scope > svg:not(.topa-storage-icon)');
-
-        if (!logo) {
-            return false;
-        }
-
-        const icon = document.createElementNS(
-            'http://www.w3.org/2000/svg',
-            'svg'
-        );
-
-        icon.setAttribute('class', 'topa-storage-icon');
-        icon.setAttribute('viewBox', '0 0 48 48');
-        icon.setAttribute('aria-hidden', 'true');
-        icon.setAttribute('focusable', 'false');
-
-        icon.innerHTML = `
-            <defs>
-                <linearGradient
-                    id="topa-header-storage-gradient"
-                    x1="5"
-                    y1="43"
-                    x2="43"
-                    y2="5"
-                    gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stop-color="#e32929"></stop>
-                    <stop offset="1" stop-color="#ff8d30"></stop>
-                </linearGradient>
-            </defs>
-
-            <g
-                fill="none"
-                stroke="url(#topa-header-storage-gradient)"
-                stroke-width="2.4"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-                <ellipse cx="24" cy="10" rx="16" ry="6"></ellipse>
-
-                <path d="
-                    M8 10v10
-                    c0 3.3 7.2 6 16 6
-                    s16-2.7 16-6V10
-                "></path>
-
-                <path d="
-                    M8 20v10
-                    c0 3.3 7.2 6 16 6
-                    s16-2.7 16-6V20
-                "></path>
-
-                <path d="
-                    M8 30v8
-                    c0 3.3 7.2 6 16 6
-                    s16-2.7 16-6v-8
-                "></path>
-            </g>
-        `;
-
-        link.insertBefore(icon, logo);
-        return true;
     }
+
+    installStorageIcon();
 
     /*
-     * Unraid mounts the Vue header asynchronously.
-     * Try immediately and keep watching until the mounted
-     * header and its original logo are both available.
+     * Vue may replace the header during navigation or rendering.
+     * Observe newly added elements and restore the icon when needed.
      */
-    if (installStorageIcon()) {
-        return;
-    }
+    const observer = new MutationObserver((mutations) => {
+        const headerChanged = mutations.some((mutation) => {
+            if (mutation.target.closest?.(
+                'unraid-header-os-version, #UnraidHeader'
+            )) {
+                return true;
+            }
 
-    const observer = new MutationObserver(() => {
-        if (installStorageIcon()) {
-            observer.disconnect();
+            return Array.from(mutation.addedNodes).some((node) => {
+                if (node.nodeType !== Node.ELEMENT_NODE) {
+                    return false;
+                }
+
+                return node.matches?.(
+                    'unraid-header-os-version, #UnraidHeader'
+                ) || node.querySelector?.(
+                    'unraid-header-os-version, #UnraidHeader'
+                );
+            });
+        });
+
+        if (headerChanged) {
+            installStorageIcon();
         }
     });
 
     observer.observe(document.documentElement, {
         childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ['data-vue-mounted']
+        subtree: true
     });
-
-    /*
-     * Fallback for a Vue render that completes without a mutation
-     * useful to the observer. Stop automatically after success.
-     */
-    let attempts = 0;
-
-    const timer = window.setInterval(() => {
-        attempts += 1;
-
-        if (installStorageIcon() || attempts >= 100) {
-            window.clearInterval(timer);
-        }
-    }, 100);
 })();
 
 /* topa-LE OS Update Button Hover - START */
