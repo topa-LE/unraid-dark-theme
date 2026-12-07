@@ -677,6 +677,15 @@ local fonts and supporting documentation in this repository.
 
 ---
 
+## 🛠️ Additional Utilities
+
+[Unraid Flash Backup Utility](docs/flash-backup.md)
+
+A standalone utility for creating verified Unraid boot device backups.
+The Unraid Dark Theme is not required.
+
+---
+
 ## 📜 License
 
 The original theme source code and project documentation are released under
@@ -689,75 +698,3 @@ respective license and copyright terms. Their license files are retained
 in the corresponding subdirectories of [`fonts/`](fonts/).
 
 Made with ❤️ by topa-LE · [⬆ Back to top](#-topa-le-unraid-dark-theme)
-
-
-<!-- BEGIN FLASH BACKUP UTILITY -->
-
----
-
-## Unraid Flash Backup Utility
-
-![Utility Version](https://img.shields.io/badge/utility-v1.1.0-blue)
-![Production Tests](https://img.shields.io/badge/production%20tests-7%2F7-brightgreen)
-![Tested Versions](https://img.shields.io/badge/tested%20Unraid%20versions-4-brightgreen)
-
-A standalone command-line utility for creating complete, verified
-backups of the Unraid boot device.
-
-**The Unraid Dark Theme is not required.**
-
-### Key features
-
-- Complete backup of `/boot`, including hidden files and `previous`.
-- Automatic selection of a suitable array disk or storage pool.
-- Optional manual backup destination.
-- Live progress updates approximately every five seconds.
-- Independent time limits for all five backup phases.
-- ZIP archive integrity testing and SHA256 verification.
-- Unique backup directories and detailed execution logs.
-- Manual execution only, without scheduled or automatic backups.
-
-### Quick start
-
-Download `scripts/flash-backup.sh` from this repository, review the
-script, and transfer it to your Unraid server.
-
-Open the Unraid terminal as `root` and run the following command
-from the directory containing the downloaded script:
-
-```bash
-bash flash-backup.sh
-```
-
-To display the available options:
-
-```bash
-bash flash-backup.sh --help
-```
-
-### Tested compatibility
-
-| Unraid version | Utility version | Successful production tests |
-| --- | --- | ---: |
-| 7.1.4 | 1.1.0 | 1 |
-| 7.3.3 | 1.1.0 | 2 |
-| 7.3.4 | 1.1.0 | 3 |
-| 7.4.0 | 1.1.0 | 1 |
-
-Seven successful production test runs completed all 35 monitored
-backup phases without a timeout.
-
-These results describe the tested environments and are not a
-guarantee of compatibility with every Unraid release or configuration.
-
-> **Important:** Flash backups may contain license information,
-> credentials, private keys, and sensitive configuration files.
-> Keep an independent, protected external backup copy.
-> Archive verification does not replace a real recovery test.
-
-### Documentation
-
-- [Flash Backup Utility - Technical Documentation](docs/flash-backup.md)
-- [Flash Backup Utility - Source Code](scripts/flash-backup.sh)
-
-<!-- END FLASH BACKUP UTILITY -->
