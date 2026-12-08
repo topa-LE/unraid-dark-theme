@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="837" height="354" viewBox="0 0 837 354" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Unraid Flash Backup Architecture</title>
+<desc id="description">The utility reads the complete boot device, checks the environment and writes a verified backup to mounted storage.</desc>
+<defs>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7Z" fill="#8493A3"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="836" height="353" rx="14" fill="#20252C" stroke="#41464E" stroke-width="1"/>
+<text x="418.5" y="30" fill="#E5E7EB" font-size="21" font-weight="700" text-anchor="middle">UNRAID FLASH BACKUP</text>
+<text x="418.5" y="51" fill="#A6B1BF" font-size="12" font-weight="400" text-anchor="middle">Architecture overview  |  Utility v1.1.0</text>
+<rect x="22" y="72" width="219" height="108" rx="9" fill="#303740" stroke="#528BC4" stroke-width="1"/><g transform="translate(113.5 85) scale(1)" fill="none" stroke="#528BC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="22" height="27" rx="4"/><path d="M12 9V2H24V9 M16 3V6 M20 3V6"/><path d="M18 15V29 M13 20L18 15L23 20"/></g><text x="131.5" y="140" fill="#528BC4" font-size="14" font-weight="600" text-anchor="middle">BOOT DEVICE</text><text x="131.5" y="160" fill="#E5E7EB" font-size="11.5" font-weight="400" text-anchor="middle">/boot - complete flash contents</text>
+<rect x="309" y="72" width="219" height="108" rx="9" fill="#303740" stroke="#E6A34B" stroke-width="1"/><g transform="translate(400.5 85) scale(1)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="34" height="28" rx="4"/><path d="M8 12L15 18L8 24 M20 24H28"/></g><text x="418.5" y="140" fill="#E6A34B" font-size="14" font-weight="600" text-anchor="middle">BACKUP UTILITY</text><text x="418.5" y="160" fill="#E5E7EB" font-size="11.5" font-weight="400" text-anchor="middle">Safety checks and destination</text>
+<rect x="596" y="72" width="219" height="108" rx="9" fill="#303740" stroke="#42B58C" stroke-width="1"/><g transform="translate(687.5 85) scale(1)" fill="none" stroke="#42B58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="2" width="34" height="9" rx="3"/><rect x="1" y="14" width="34" height="9" rx="3"/><rect x="1" y="26" width="34" height="9" rx="3"/><path d="M26 6.5H29 M26 18.5H29 M26 30.5H29"/></g><text x="705.5" y="140" fill="#42B58C" font-size="14" font-weight="600" text-anchor="middle">BACKUP STORAGE</text><text x="705.5" y="160" fill="#E5E7EB" font-size="11.5" font-weight="400" text-anchor="middle">Mounted array disk or pool</text>
+<path d="M248 126H302" fill="none" stroke="#8493A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M535 126H589" fill="none" stroke="#8493A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="275" y="113" fill="#A6B1BF" font-size="10" font-weight="400" text-anchor="middle">Read</text>
+<text x="562" y="113" fill="#A6B1BF" font-size="10" font-weight="400" text-anchor="middle">Save</text>
+<rect x="22" y="204" width="793" height="113" rx="9" fill="#20252C" stroke="#41464E" stroke-width="1"/>
+<text x="418.5" y="226" fill="#E5E7EB" font-size="13" font-weight="600" text-anchor="middle">VERIFICATION PIPELINE</text>
+<rect x="33" y="239" width="147" height="65" rx="7" fill="#303740" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(94 245) scale(0.7)" fill="none" stroke="#42B58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2H22L31 11V35H7Z M22 2V11H31"/><path d="M16 4V8H20V12H16V16H20V20H16V24"/><rect x="14" y="25" width="8" height="6" rx="1"/></g>
+<text x="106.5" y="292" fill="#E5E7EB" font-size="11.5" font-weight="500" text-anchor="middle">ZIP Archive</text>
+<rect x="189" y="239" width="147" height="65" rx="7" fill="#303740" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(250 245) scale(0.7)" fill="none" stroke="#42B58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2L32 8V19Q30 30 18 35Q6 30 4 19V8Z"/><path d="M11 18L16 23L25 13"/></g>
+<text x="262.5" y="292" fill="#E5E7EB" font-size="11.5" font-weight="500" text-anchor="middle">Integrity Test</text>
+<rect x="345" y="239" width="147" height="65" rx="7" fill="#303740" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(406 245) scale(0.7)" fill="none" stroke="#42B58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3L8 33 M27 3L21 33 M4 13H33 M2 23H31"/></g>
+<text x="418.5" y="292" fill="#E5E7EB" font-size="11.5" font-weight="500" text-anchor="middle">SHA256</text>
+<rect x="501" y="239" width="147" height="65" rx="7" fill="#303740" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(562 245) scale(0.7)" fill="none" stroke="#42B58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="15"/><path d="M10 18L16 24L27 12"/></g>
+<text x="574.5" y="292" fill="#E5E7EB" font-size="11.5" font-weight="500" text-anchor="middle">Verification</text>
+<rect x="657" y="239" width="147" height="65" rx="7" fill="#303740" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(718 245) scale(0.7)" fill="none" stroke="#42B58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 12A14 14 0 0 0 7 8L3 13 M3 4V13H12 M5 24A14 14 0 0 0 29 28L33 23 M24 23H33V32"/></g>
+<text x="730.5" y="292" fill="#E5E7EB" font-size="11.5" font-weight="500" text-anchor="middle">Disk Sync</text>
+<path d="M705 180V192H418.5V202" fill="none" stroke="#8493A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="418.5" y="338" fill="#A6B1BF" font-size="11" font-weight="400" text-anchor="middle">Verified ZIP archive, SHA256 checksum and execution logs</text>
+</svg>

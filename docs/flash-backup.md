@@ -52,20 +52,65 @@ of the native Unraid WebGUI backup implementation.
 
 ## Features
 
-| Feature | Description |
-| --- | --- |
-| Complete flash backup | Includes hidden files and the `previous` directory |
-| Single-pass archive creation | Uses ZIP with fast compression |
-| Automatic storage selection | Selects a suitable mounted destination with sufficient free space |
-| Manual destination | Allows an explicit supported destination |
-| Unique backup directory | Preserves existing backup archives |
-| Concurrent execution protection | Uses a utility-specific lock |
-| Update safety checks | Refuses execution when conflicting update conditions are detected |
-| Live progress | Reports monitored phase status approximately every five seconds |
-| Phase timeouts | Applies independent limits to long-running operations |
-| Archive integrity | Tests compressed archive contents |
-| SHA256 verification | Generates and checks an archive checksum |
-| Persistent success logs | Saves execution and phase logs with successful backups |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="261">Feature</th>
+      <th width="576">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="261" align="left">Complete flash backup</td>
+      <td width="576" align="left">Includes hidden files and the <code>previous</code> directory</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Single-pass archive creation</td>
+      <td width="576" align="left">Uses ZIP with fast compression</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Automatic storage selection</td>
+      <td width="576" align="left">Selects a suitable mounted destination with sufficient free space</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Manual destination</td>
+      <td width="576" align="left">Allows an explicit supported destination</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Unique backup directory</td>
+      <td width="576" align="left">Preserves existing backup archives</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Concurrent execution protection</td>
+      <td width="576" align="left">Uses a utility-specific lock</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Update safety checks</td>
+      <td width="576" align="left">Refuses execution when conflicting update conditions are detected</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Live progress</td>
+      <td width="576" align="left">Reports monitored phase status approximately every five seconds</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Phase timeouts</td>
+      <td width="576" align="left">Applies independent limits to long-running operations</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Archive integrity</td>
+      <td width="576" align="left">Tests compressed archive contents</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">SHA256 verification</td>
+      <td width="576" align="left">Generates and checks an archive checksum</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Persistent success logs</td>
+      <td width="576" align="left">Saves execution and phase logs with successful backups</td>
+    </tr>
+  </tbody>
+</table>
+
 
 ## Requirements
 
@@ -125,29 +170,7 @@ operation runs locally on the Unraid server.
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A["Unraid Boot Device<br/>/boot"] --> B["Flash Backup Utility v1.1.0"]
-    B --> C["Safety Preflight"]
-    C --> D{"Destination Mode"}
-    D -->|Automatic| E["Evaluate Mounted Storage"]
-    D -->|Manual| F["Validate Explicit Destination"]
-    E --> G["Array Disk or Storage Pool"]
-    F --> G
-    G --> H["Create Complete ZIP Archive"]
-    H --> I["Verify Archive and SHA256"]
-    I --> J["Synchronize Storage"]
-    J --> K["Verified Backup and Logs"]
-    K --> L["Protected External Copy"]
-
-    classDef source fill:#343A44,stroke:#528BC4,color:#ffffff
-    classDef process fill:#343A44,stroke:#E6A34B,color:#ffffff
-    classDef success fill:#293C36,stroke:#42B58C,color:#ffffff
-
-    class A,G source
-    class B,C,D,E,F,H,I,J process
-    class K,L success
-```
+<img src="images/flash-backup/architecture.svg" width="837" alt="Unraid Flash Backup Architecture">
 
 ## Storage selection
 
@@ -192,61 +215,14 @@ storage safety checks.
 
 ### Storage decision flow
 
-```mermaid
-flowchart TD
-    A["Start Storage Selection"] --> B{"Explicit Destination?"}
-    B -->|Yes| C["Resolve and Validate Path"]
-    B -->|No| D["Discover Eligible Mounts"]
-    D --> E["Compare Available Free Space"]
-    E --> F["Select Largest Eligible Destination"]
-    C --> G{"Destination Valid?"}
-    F --> G
-    G -->|No| X["Abort with Error"]
-    G -->|Yes| H["Create Unique Backup Directory"]
-
-    classDef process fill:#343A44,stroke:#528BC4,color:#ffffff
-    classDef decision fill:#343A44,stroke:#E6A34B,color:#ffffff
-    classDef success fill:#293C36,stroke:#42B58C,color:#ffffff
-    classDef failure fill:#402D32,stroke:#C95858,color:#ffffff
-
-    class A,C,D,E,F process
-    class B,G decision
-    class H success
-    class X failure
-```
+<img src="images/flash-backup/storage-selection.svg" width="837" alt="Backup Storage Selection">
 
 ## Backup workflow
 
 The utility performs a safety preflight and destination selection,
 followed by five monitored backup phases.
 
-```mermaid
-flowchart TD
-    A["Safety Preflight"] --> B["Select Destination"]
-    B --> C["1. ZIP Creation"]
-    C --> D["2. ZIP Integrity Test"]
-    D --> E["3. SHA256 Generation"]
-    E --> F["4. SHA256 Verification"]
-    F --> G["5. Storage Synchronization"]
-    G --> H["Backup Summary"]
-    H --> I["Save Phase Logs"]
-
-    C -. Failure .-> X["Abort and Clean Up"]
-    D -. Failure .-> X
-    E -. Failure .-> X
-    F -. Failure .-> X
-    G -. Failure .-> X
-
-    classDef process fill:#343A44,stroke:#528BC4,color:#ffffff
-    classDef monitored fill:#343A44,stroke:#E6A34B,color:#ffffff
-    classDef success fill:#293C36,stroke:#42B58C,color:#ffffff
-    classDef failure fill:#402D32,stroke:#C95858,color:#ffffff
-
-    class A,B process
-    class C,D,E,F,G monitored
-    class H,I success
-    class X failure
-```
+<img src="images/flash-backup/backup-workflow.svg" width="837" alt="Monitored Backup Workflow">
 
 Existing successful backup directories are preserved.
 
@@ -258,13 +234,37 @@ attempts to remove the incomplete backup artifacts.
 Version 1.1.0 adds independent monitoring and time limits for
 all five backup phases.
 
-| Phase | Time limit |
-| --- | ---: |
-| ZIP creation | 30 minutes |
-| ZIP integrity test | 10 minutes |
-| SHA256 generation | 10 minutes |
-| SHA256 verification | 10 minutes |
-| Storage synchronization | 5 minutes |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="261">Phase</th>
+      <th width="576">Time limit</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="261" align="left">ZIP creation</td>
+      <td width="576" align="right">30 minutes</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">ZIP integrity test</td>
+      <td width="576" align="right">10 minutes</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">SHA256 generation</td>
+      <td width="576" align="right">10 minutes</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">SHA256 verification</td>
+      <td width="576" align="right">10 minutes</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Storage synchronization</td>
+      <td width="576" align="right">5 minutes</td>
+    </tr>
+  </tbody>
+</table>
+
 
 Progress is reported approximately every five seconds.
 
@@ -350,13 +350,49 @@ every source file was captured at a single consistent point in time.
 The following Unraid releases were successfully tested with
 the same utility version, 1.1.0.
 
-| Unraid release | Utility | Systems tested | Result |
-| --- | --- | ---: | --- |
-| 7.1.4 | 1.1.0 | 1 | PASS |
-| 7.3.3 | 1.1.0 | 2 | PASS |
-| 7.3.4 | 1.1.0 | 3 | PASS |
-| 7.4.0 | 1.1.0 | 1 | PASS |
-| **Total** | **1.1.0** | **7** | **7 successful runs** |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="261">Unraid release</th>
+      <th width="192">Utility</th>
+      <th width="192">Systems tested</th>
+      <th width="192">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="261" align="left">7.1.4</td>
+      <td width="192" align="left">1.1.0</td>
+      <td width="192" align="right">1</td>
+      <td width="192" align="left">PASS</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">7.3.3</td>
+      <td width="192" align="left">1.1.0</td>
+      <td width="192" align="right">2</td>
+      <td width="192" align="left">PASS</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">7.3.4</td>
+      <td width="192" align="left">1.1.0</td>
+      <td width="192" align="right">3</td>
+      <td width="192" align="left">PASS</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">7.4.0</td>
+      <td width="192" align="left">1.1.0</td>
+      <td width="192" align="right">1</td>
+      <td width="192" align="left">PASS</td>
+    </tr>
+    <tr>
+      <td width="261" align="left"><strong>Total</strong></td>
+      <td width="192" align="left"><strong>1.1.0</strong></td>
+      <td width="192" align="right"><strong>7</strong></td>
+      <td width="192" align="left"><strong>7 successful runs</strong></td>
+    </tr>
+  </tbody>
+</table>
+
 
 The production tests were completed on December 7, 2026.
 
@@ -376,28 +412,107 @@ The recorded durations include archive creation, ZIP integrity
 testing, SHA256 generation and verification, and storage
 synchronization.
 
-| Test | Unraid version | Reported archive size | Duration |
-| --- | --- | ---: | ---: |
-| A | 7.4.0 | 2.5G | 1m 38s |
-| B | 7.1.4 | 1.9G | 2m 05s |
-| C | 7.3.4 | 2.5G | 3m 14s |
-| D | 7.3.4 | 2.4G | 3m 25s |
-| E | 7.3.3 | 2.5G | 4m 05s |
-| F | 7.3.3 | 2.4G | 7m 01s |
-| G | 7.3.4 | 2.5G | 8m 21s |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="261">Test</th>
+      <th width="192">Unraid version</th>
+      <th width="192">Reported archive size</th>
+      <th width="192">Duration</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="261" align="left">A</td>
+      <td width="192" align="left">7.4.0</td>
+      <td width="192" align="right">2.5G</td>
+      <td width="192" align="right">1m 38s</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">B</td>
+      <td width="192" align="left">7.1.4</td>
+      <td width="192" align="right">1.9G</td>
+      <td width="192" align="right">2m 05s</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">C</td>
+      <td width="192" align="left">7.3.4</td>
+      <td width="192" align="right">2.5G</td>
+      <td width="192" align="right">3m 14s</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">D</td>
+      <td width="192" align="left">7.3.4</td>
+      <td width="192" align="right">2.4G</td>
+      <td width="192" align="right">3m 25s</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">E</td>
+      <td width="192" align="left">7.3.3</td>
+      <td width="192" align="right">2.5G</td>
+      <td width="192" align="right">4m 05s</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">F</td>
+      <td width="192" align="left">7.3.3</td>
+      <td width="192" align="right">2.4G</td>
+      <td width="192" align="right">7m 01s</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">G</td>
+      <td width="192" align="left">7.3.4</td>
+      <td width="192" align="right">2.5G</td>
+      <td width="192" align="right">8m 21s</td>
+    </tr>
+  </tbody>
+</table>
+
 
 ### Benchmark summary
 
-| Metric | Observed result |
-| --- | ---: |
-| Successful production runs | 7 |
-| Tested Unraid versions | 4 |
-| Completed monitored phases | 35 of 35 |
-| Timeouts during these runs | 0 |
-| Fastest measured run | 1m 38s |
-| Slowest measured run | 8m 21s |
-| Mean measured duration | Approximately 4m 16s |
-| Median measured duration | 3m 25s |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="261">Metric</th>
+      <th width="576">Observed result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="261" align="left">Successful production runs</td>
+      <td width="576" align="right">7</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Tested Unraid versions</td>
+      <td width="576" align="right">4</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Completed monitored phases</td>
+      <td width="576" align="right">35 of 35</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Timeouts during these runs</td>
+      <td width="576" align="right">0</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Fastest measured run</td>
+      <td width="576" align="right">1m 38s</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Slowest measured run</td>
+      <td width="576" align="right">8m 21s</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Mean measured duration</td>
+      <td width="576" align="right">Approximately 4m 16s</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Median measured duration</td>
+      <td width="576" align="right">3m 25s</td>
+    </tr>
+  </tbody>
+</table>
+
 
 Archive sizes are rounded human-readable values reported by
 the operating system.
@@ -433,17 +548,53 @@ Successful backups retain six execution and phase log files.
 Temporary execution logs are written below `/tmp`. Preserve
 relevant failure logs before rebooting because `/tmp` is volatile.
 
-| Symptom | Recommended action |
-| --- | --- |
-| No eligible destination | Check mounted storage and available space |
-| Insufficient free space | Select another supported destination |
-| Update staging detected | Investigate the pending update state |
-| Backup lock held | Check whether another utility instance is running |
-| ZIP entry count unchanged | Allow the current large file to finish |
-| Phase timeout | Inspect the relevant phase log and storage health |
-| ZIP integrity failure | Do not use the incomplete archive |
-| SHA256 mismatch | Do not trust the archive; investigate storage or transfer errors |
-| Log persistence warning | Preserve available logs and review the destination |
+<table width="100%">
+  <thead>
+    <tr>
+      <th width="261">Symptom</th>
+      <th width="576">Recommended action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="261" align="left">No eligible destination</td>
+      <td width="576" align="left">Check mounted storage and available space</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Insufficient free space</td>
+      <td width="576" align="left">Select another supported destination</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Update staging detected</td>
+      <td width="576" align="left">Investigate the pending update state</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Backup lock held</td>
+      <td width="576" align="left">Check whether another utility instance is running</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">ZIP entry count unchanged</td>
+      <td width="576" align="left">Allow the current large file to finish</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Phase timeout</td>
+      <td width="576" align="left">Inspect the relevant phase log and storage health</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">ZIP integrity failure</td>
+      <td width="576" align="left">Do not use the incomplete archive</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">SHA256 mismatch</td>
+      <td width="576" align="left">Do not trust the archive; investigate storage or transfer errors</td>
+    </tr>
+    <tr>
+      <td width="261" align="left">Log persistence warning</td>
+      <td width="576" align="left">Preserve available logs and review the destination</td>
+    </tr>
+  </tbody>
+</table>
+
 
 A successful standalone backup does not establish the cause of
 a native Unraid WebGUI backup or operating system update failure.

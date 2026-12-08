@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="837" height="373" viewBox="0 0 837 373" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Monitored Backup Workflow</title>
+<desc id="description">Five monitored phases: archive creation, integrity test, checksum generation, checksum verification and disk sync. Any phase failure stops the backup and triggers cleanup.</desc>
+<defs>
+<marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+<path d="M0 0L7 3.5L0 7Z" fill="#8493A3"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="836" height="372" rx="14" fill="#20252C" stroke="#41464E" stroke-width="1"/>
+<text x="418.5" y="30" fill="#E5E7EB" font-size="21" font-weight="700" text-anchor="middle">BACKUP WORKFLOW</text>
+<text x="418.5" y="51" fill="#A6B1BF" font-size="12" font-weight="400" text-anchor="middle">Five independently monitored execution phases</text>
+<rect x="20" y="78" width="149" height="138" rx="9" fill="#303740" stroke="#E6A34B" stroke-width="1"/>
+<circle cx="36" cy="94" r="10" fill="none" stroke="#E6A34B" stroke-width="1.7"/>
+<text x="36" y="98" fill="#E6A34B" font-size="11" font-weight="600" text-anchor="middle">1</text>
+<g transform="translate(76.5 100) scale(1)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2H22L31 11V35H7Z M22 2V11H31"/><path d="M16 4V8H20V12H16V16H20V20H16V24"/><rect x="14" y="25" width="8" height="6" rx="1"/></g>
+<text x="94.5" y="158" fill="#E5E7EB" font-size="13" font-weight="600" text-anchor="middle">ZIP Archive</text>
+<rect x="48" y="173" width="93" height="28" rx="6" fill="#20252C" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(56 179) scale(0.42)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="15"/><path d="M18 8V18L25 22"/></g>
+<text x="103.5" y="191" fill="#E6A34B" font-size="12" font-weight="600" text-anchor="middle">30 min</text>
+<path d="M170 146H181" fill="none" stroke="#8493A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="182" y="78" width="149" height="138" rx="9" fill="#303740" stroke="#E6A34B" stroke-width="1"/>
+<circle cx="198" cy="94" r="10" fill="none" stroke="#E6A34B" stroke-width="1.7"/>
+<text x="198" y="98" fill="#E6A34B" font-size="11" font-weight="600" text-anchor="middle">2</text>
+<g transform="translate(238.5 100) scale(1)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2L32 8V19Q30 30 18 35Q6 30 4 19V8Z"/><path d="M11 18L16 23L25 13"/></g>
+<text x="256.5" y="158" fill="#E5E7EB" font-size="13" font-weight="600" text-anchor="middle">Integrity Test</text>
+<rect x="210" y="173" width="93" height="28" rx="6" fill="#20252C" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(218 179) scale(0.42)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="15"/><path d="M18 8V18L25 22"/></g>
+<text x="265.5" y="191" fill="#E6A34B" font-size="12" font-weight="600" text-anchor="middle">10 min</text>
+<path d="M332 146H343" fill="none" stroke="#8493A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="344" y="78" width="149" height="138" rx="9" fill="#303740" stroke="#E6A34B" stroke-width="1"/>
+<circle cx="360" cy="94" r="10" fill="none" stroke="#E6A34B" stroke-width="1.7"/>
+<text x="360" y="98" fill="#E6A34B" font-size="11" font-weight="600" text-anchor="middle">3</text>
+<g transform="translate(400.5 100) scale(1)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3L8 33 M27 3L21 33 M4 13H33 M2 23H31"/></g>
+<text x="418.5" y="158" fill="#E5E7EB" font-size="13" font-weight="600" text-anchor="middle">SHA256</text>
+<rect x="372" y="173" width="93" height="28" rx="6" fill="#20252C" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(380 179) scale(0.42)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="15"/><path d="M18 8V18L25 22"/></g>
+<text x="427.5" y="191" fill="#E6A34B" font-size="12" font-weight="600" text-anchor="middle">10 min</text>
+<path d="M494 146H505" fill="none" stroke="#8493A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="506" y="78" width="149" height="138" rx="9" fill="#303740" stroke="#E6A34B" stroke-width="1"/>
+<circle cx="522" cy="94" r="10" fill="none" stroke="#E6A34B" stroke-width="1.7"/>
+<text x="522" y="98" fill="#E6A34B" font-size="11" font-weight="600" text-anchor="middle">4</text>
+<g transform="translate(562.5 100) scale(1)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="15"/><path d="M10 18L16 24L27 12"/></g>
+<text x="580.5" y="158" fill="#E5E7EB" font-size="13" font-weight="600" text-anchor="middle">Verification</text>
+<rect x="534" y="173" width="93" height="28" rx="6" fill="#20252C" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(542 179) scale(0.42)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="15"/><path d="M18 8V18L25 22"/></g>
+<text x="589.5" y="191" fill="#E6A34B" font-size="12" font-weight="600" text-anchor="middle">10 min</text>
+<path d="M656 146H667" fill="none" stroke="#8493A3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="668" y="78" width="149" height="138" rx="9" fill="#303740" stroke="#E6A34B" stroke-width="1"/>
+<circle cx="684" cy="94" r="10" fill="none" stroke="#E6A34B" stroke-width="1.7"/>
+<text x="684" y="98" fill="#E6A34B" font-size="11" font-weight="600" text-anchor="middle">5</text>
+<g transform="translate(724.5 100) scale(1)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 12A14 14 0 0 0 7 8L3 13 M3 4V13H12 M5 24A14 14 0 0 0 29 28L33 23 M24 23H33V32"/></g>
+<text x="742.5" y="158" fill="#E5E7EB" font-size="13" font-weight="600" text-anchor="middle">Disk Sync</text>
+<rect x="696" y="173" width="93" height="28" rx="6" fill="#20252C" stroke="#41464E" stroke-width="1"/>
+<g transform="translate(704 179) scale(0.42)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="15"/><path d="M18 8V18L25 22"/></g>
+<text x="751.5" y="191" fill="#E6A34B" font-size="12" font-weight="600" text-anchor="middle">5 min</text>
+<path d="M742.5 216V237H215V250" fill="none" stroke="#42B58C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="250" width="390" height="66" rx="9" fill="#263830" stroke="#42B58C" stroke-width="1"/>
+<g transform="translate(35 265) scale(1)" fill="none" stroke="#42B58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="15"/><path d="M10 18L16 24L27 12"/></g>
+<text x="235" y="274" fill="#42B58C" font-size="14" font-weight="700" text-anchor="middle">SUCCESS</text>
+<text x="235" y="296" fill="#E5E7EB" font-size="12" font-weight="400" text-anchor="middle">Verified archive, checksum and logs</text>
+<rect x="427" y="250" width="390" height="66" rx="9" fill="#30292E" stroke="#C95858" stroke-width="1"/>
+<g transform="translate(442 265) scale(1)" fill="none" stroke="#C95858" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="15"/><path d="M12 12L24 24 M24 12L12 24"/></g>
+<text x="642" y="274" fill="#C95858" font-size="14" font-weight="700" text-anchor="middle">ANY PHASE FAILS</text>
+<text x="642" y="296" fill="#E5E7EB" font-size="12" font-weight="400" text-anchor="middle">Stop, cleanup attempt and error log</text>
+<text x="418.5" y="339" fill="#A6B1BF" font-size="11" font-weight="400" text-anchor="middle">Live progress approximately every five seconds</text>
+<text x="418.5" y="356" fill="#A6B1BF" font-size="10.5" font-weight="400" text-anchor="middle">Timeouts are phase limits, not guaranteed kernel I/O deadlines.</text>
+</svg>
