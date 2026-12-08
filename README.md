@@ -688,14 +688,11 @@ The Unraid Dark Theme is not required.
 
 A standalone utility for resolving the Nginx variables hash warning, with optional automatic startup integration.
 
----
-
-### Theme Integrity & Update Utility
+[Theme Integrity & Update Utility](docs/theme-integrity.md)
 
 Commit-specific theme verification, SHA256 release validation, controlled synchronization, verified recovery copies, and rollback for existing Unraid Dark Theme installations.
 
-- [Documentation](docs/theme-integrity.md)
-- [Utility script](scripts/theme-integrity.sh)
+[Utility script](scripts/theme-integrity.sh)
 
 ## 📜 License
 
