@@ -684,6 +684,10 @@ local fonts and supporting documentation in this repository.
 A standalone utility for creating verified Unraid boot device backups.
 The Unraid Dark Theme is not required.
 
+[Nginx Hash Optimization Utility](docs/nginx-hash-optimization.md)
+
+A standalone utility for resolving the Nginx variables hash warning, with optional automatic startup integration.
+
 ---
 
 ## 📜 License
