@@ -690,6 +690,13 @@ A standalone utility for resolving the Nginx variables hash warning, with option
 
 ---
 
+### Theme Integrity & Update Utility
+
+Commit-specific theme verification, SHA256 release validation, controlled synchronization, verified recovery copies, and rollback for existing Unraid Dark Theme installations.
+
+- [Documentation](docs/theme-integrity.md)
+- [Utility script](scripts/theme-integrity.sh)
+
 ## 📜 License
 
 The original theme source code and project documentation are released under

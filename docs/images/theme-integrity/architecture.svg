@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1012" height="428" viewBox="0 0 837 354" role="img" aria-label="THEME INTEGRITY ARCHITECTURE">
+  <title>THEME INTEGRITY ARCHITECTURE</title>
+  <desc>Commit-specific release verification and synchronization</desc>
+  <rect x="1" y="1" width="835" height="352" rx="12" fill="#20252C" stroke="#41464E" />
+  <text x="418.5" y="28" fill="#E5E7EB" font-size="19" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">THEME INTEGRITY ARCHITECTURE</text>
+  <text x="418.5" y="48" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Commit-specific release verification and synchronization</text>
+  <rect x="20" y="66" width="239" height="124" rx="9" fill="#303740" stroke="#41464E" />
+  <g transform="translate(123.5 78)" fill="none" stroke="#528BC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="5" r="4" />
+    <circle cx="6" cy="29" r="4" />
+    <circle cx="26" cy="5" r="4" />
+    <path d="M6 9V25M26 9V14Q26 20 6 20" />
+  </g>
+  <text x="139.5" y="128" fill="#528BC4" font-size="13" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">GIT REPOSITORY</text>
+  <text x="139.5" y="147" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Approved full Git commit</text>
+  <text x="139.5" y="163" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Managed theme assets</text>
+  <rect x="299" y="66" width="239" height="124" rx="9" fill="#303740" stroke="#41464E" />
+  <g transform="translate(402.5 78)" fill="none" stroke="#E6A34B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 1L30 7V17Q30 26 16 33Q2 26 2 17V7Z" />
+    <path d="M8 16L13 21L24 10" />
+  </g>
+  <text x="418.5" y="128" fill="#E6A34B" font-size="13" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">VERIFIED RELEASE</text>
+  <text x="418.5" y="147" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">SHA256 manifest and inventory</text>
+  <text x="418.5" y="163" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Independently pinned fingerprint</text>
+  <rect x="578" y="66" width="239" height="124" rx="9" fill="#303740" stroke="#41464E" />
+  <g transform="translate(681.5 78)" fill="none" stroke="#42B58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="10" width="22" height="23" rx="4" />
+    <path d="M10 10V1H22V10M13 4V7M19 4V7" />
+  </g>
+  <text x="697.5" y="128" fill="#42B58C" font-size="13" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">UNRAID USB</text>
+  <text x="697.5" y="147" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Existing theme installation</text>
+  <text x="697.5" y="163" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Controlled synchronization</text>
+  <line x1="265" y1="128" x2="293" y2="128" stroke="#528BC4" stroke-width="1.8" />
+  <polyline points="286,124 293,128 286,132" fill="none" stroke="#528BC4" stroke-width="1.8" />
+  <line x1="544" y1="128" x2="572" y2="128" stroke="#528BC4" stroke-width="1.8" />
+  <polyline points="565,124 572,128 565,132" fill="none" stroke="#528BC4" stroke-width="1.8" />
+  <line x1="697.5" y1="193" x2="697.5" y2="202" stroke="#A6B1BF" stroke-width="1.8" />
+  <line x1="139.5" y1="202" x2="697.5" y2="202" stroke="#A6B1BF" stroke-width="1.8" />
+  <line x1="139.5" y1="202" x2="139.5" y2="213" stroke="#A6B1BF" stroke-width="1.8" />
+  <polyline points="135.5,206 139.5,213 143.5,206" fill="none" stroke="#A6B1BF" stroke-width="1.8" />
+  <line x1="418.5" y1="202" x2="418.5" y2="213" stroke="#A6B1BF" stroke-width="1.8" />
+  <polyline points="414.5,206 418.5,213 422.5,206" fill="none" stroke="#A6B1BF" stroke-width="1.8" />
+  <line x1="697.5" y1="202" x2="697.5" y2="213" stroke="#A6B1BF" stroke-width="1.8" />
+  <polyline points="693.5,206 697.5,213 701.5,206" fill="none" stroke="#A6B1BF" stroke-width="1.8" />
+  <rect x="20" y="217" width="239" height="117" rx="9" fill="#303740" stroke="#41464E" />
+  <g transform="translate(123.5 229)" fill="none" stroke="#528BC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="1" width="30" height="30" rx="4" />
+    <path d="M8 1V13H24V1M8 31V21H24V31" />
+  </g>
+  <text x="139.5" y="279" fill="#528BC4" font-size="13" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">RECOVERY COPIES</text>
+  <text x="139.5" y="298" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Verified previous installation</text>
+  <text x="139.5" y="314" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Independent backup recommended</text>
+  <rect x="299" y="217" width="239" height="117" rx="9" fill="#303740" stroke="#41464E" />
+  <g transform="translate(402.5 229)" fill="none" stroke="#528BC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1" y="1" width="30" height="22" rx="3" />
+    <path d="M16 23V31M8 31H24" />
+  </g>
+  <text x="418.5" y="279" fill="#528BC4" font-size="13" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">RUNTIME INTEGRATION</text>
+  <text x="418.5" y="298" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Existing integration markers</text>
+  <text x="418.5" y="314" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Browser validation required</text>
+  <rect x="578" y="217" width="239" height="117" rx="9" fill="#303740" stroke="#41464E" />
+  <g transform="translate(681.5 229)" fill="none" stroke="#42B58C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 1H20L28 9V32H5ZM20 1V9H28M10 16H23M10 22H23" />
+  </g>
+  <text x="697.5" y="279" fill="#42B58C" font-size="13" font-weight="bold" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">RELEASE METADATA</text>
+  <text x="697.5" y="298" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Recorded commit and fingerprint</text>
+  <text x="697.5" y="314" fill="#A6B1BF" font-size="11" font-weight="normal" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">Fresh integrity check required</text>
+</svg>
