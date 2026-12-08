@@ -42,15 +42,44 @@ The managed installation is located at:
 
 The validated reference release contains 69 managed files.
 
-| Component | Files |
-| --- | ---: |
-| CSS stylesheets | 12 |
-| JavaScript modules | 6 |
-| Fonts and font licenses | 43 |
-| Theme scripts and script library | 5 |
-| Login stylesheet and image | 2 |
-| VERSION | 1 |
-| Total | 69 |
+<table width="1012">
+  <thead>
+    <tr>
+      <th width="350" align="left">Component</th>
+      <th width="662" align="right">Files</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">CSS stylesheets</td>
+      <td align="right">12</td>
+    </tr>
+    <tr>
+      <td align="left">JavaScript modules</td>
+      <td align="right">6</td>
+    </tr>
+    <tr>
+      <td align="left">Fonts and font licenses</td>
+      <td align="right">43</td>
+    </tr>
+    <tr>
+      <td align="left">Theme scripts and script library</td>
+      <td align="right">5</td>
+    </tr>
+    <tr>
+      <td align="left">Login stylesheet and image</td>
+      <td align="right">2</td>
+    </tr>
+    <tr>
+      <td align="left">VERSION</td>
+      <td align="right">1</td>
+    </tr>
+    <tr>
+      <td align="left">Total</td>
+      <td align="right">69</td>
+    </tr>
+  </tbody>
+</table>
 
 Future releases may contain a different number of managed files.
 
@@ -81,20 +110,64 @@ Create an independent verified backup outside the USB filesystem.
 
 Utility path: `scripts/theme-integrity.sh`
 
-| Command | Purpose |
-| --- | --- |
-| `--help` | Display usage information |
-| `--version` | Display utility version |
-| `--export REPOSITORY COMMIT DESTINATION` | Export a release |
-| `--fingerprint RELEASE_DIRECTORY` | Verify and fingerprint a release |
-| `--check RELEASE_DIRECTORY` | Verify installed managed files |
-| `--runtime` | Verify runtime integration markers |
-| `--status` | Display recorded release metadata |
-| `--sync RELEASE_DIRECTORY FINGERPRINT` | Synchronize an installation |
-| `--rollback RECOVERY_DIRECTORY` | Restore a previous installation |
-| `--check-tree RELEASE_DIRECTORY TARGET` | Inspect an offline tree |
-| `--sync-tree RELEASE_DIRECTORY TARGET FINGERPRINT` | Synchronize an offline tree |
-| `--rollback-tree TARGET RECOVERY_DIRECTORY` | Restore an offline tree |
+<table width="1012">
+  <thead>
+    <tr>
+      <th width="350" align="left">Command</th>
+      <th width="662" align="left">Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left"><code>--help</code></td>
+      <td align="left">Display usage information</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--version</code></td>
+      <td align="left">Display utility version</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--export REPOSITORY COMMIT DESTINATION</code></td>
+      <td align="left">Export a release</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--fingerprint RELEASE_DIRECTORY</code></td>
+      <td align="left">Verify and fingerprint a release</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--check RELEASE_DIRECTORY</code></td>
+      <td align="left">Verify installed managed files</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--runtime</code></td>
+      <td align="left">Verify runtime integration markers</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--status</code></td>
+      <td align="left">Display recorded release metadata</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--sync RELEASE_DIRECTORY FINGERPRINT</code></td>
+      <td align="left">Synchronize an installation</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--rollback RECOVERY_DIRECTORY</code></td>
+      <td align="left">Restore a previous installation</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--check-tree RELEASE_DIRECTORY TARGET</code></td>
+      <td align="left">Inspect an offline tree</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--sync-tree RELEASE_DIRECTORY TARGET FINGERPRINT</code></td>
+      <td align="left">Synchronize an offline tree</td>
+    </tr>
+    <tr>
+      <td align="left"><code>--rollback-tree TARGET RECOVERY_DIRECTORY</code></td>
+      <td align="left">Restore an offline tree</td>
+    </tr>
+  </tbody>
+</table>
 
 Offline synchronization and rollback are intended for non-root
 development and testing.
@@ -306,24 +379,67 @@ Validation was completed on December 8, 2026.
 
 ### Local development tests
 
-| Test group | Result |
-| --- | ---: |
-| Initial integrity tests | 13/13 |
-| Synchronization and rollback tests | 18/18 |
-| Recovery and concurrency tests | 4/4 |
-| Total | 35/35 |
+<table width="1012">
+  <thead>
+    <tr>
+      <th width="350" align="left">Test group</th>
+      <th width="662" align="right">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Initial integrity tests</td>
+      <td align="right">13/13</td>
+    </tr>
+    <tr>
+      <td align="left">Synchronization and rollback tests</td>
+      <td align="right">18/18</td>
+    </tr>
+    <tr>
+      <td align="left">Recovery and concurrency tests</td>
+      <td align="right">4/4</td>
+    </tr>
+    <tr>
+      <td align="left">Total</td>
+      <td align="right">35/35</td>
+    </tr>
+  </tbody>
+</table>
 
 ### Production validation
 
 Reference platform: Unraid OS 7.4.1.
 
-| Validation | Result |
-| --- | ---: |
-| Managed theme files | 69/69 |
-| Runtime integration markers | 15/15 |
-| Production synchronizations | 2/2 |
-| Production rollback | 1/1 |
-| Visual browser checks | 5/5 |
+<table width="1012">
+  <thead>
+    <tr>
+      <th width="350" align="left">Validation</th>
+      <th width="662" align="right">Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Managed theme files</td>
+      <td align="right">69/69</td>
+    </tr>
+    <tr>
+      <td align="left">Runtime integration markers</td>
+      <td align="right">15/15</td>
+    </tr>
+    <tr>
+      <td align="left">Production synchronizations</td>
+      <td align="right">2/2</td>
+    </tr>
+    <tr>
+      <td align="left">Production rollback</td>
+      <td align="right">1/1</td>
+    </tr>
+    <tr>
+      <td align="left">Visual browser checks</td>
+      <td align="right">5/5</td>
+    </tr>
+  </tbody>
+</table>
 
 The initial production assessment detected one unexpected CSS file.
 The file was independently backed up, verified, and quarantined.
@@ -340,16 +456,48 @@ They do not guarantee compatibility with every future release.
 
 ## Troubleshooting
 
-| Symptom | Recommended action |
-| --- | --- |
-| Fingerprint mismatch | Reject the release and verify its trusted source |
-| Missing or modified files | Review the integrity report |
-| Unexpected asset | Investigate references and back up the asset |
-| Missing runtime marker | Investigate existing theme integration |
-| Commit metadata absent | Verify files against the reference release |
-| Concurrent operation rejected | Wait for active maintenance to finish |
-| Rollback rejected | Inspect recovery integrity and subsequent changes |
-| Recovery not confirmed | Preserve recovery data and assess installation |
+<table width="1012">
+  <thead>
+    <tr>
+      <th width="350" align="left">Symptom</th>
+      <th width="662" align="left">Recommended action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left">Fingerprint mismatch</td>
+      <td align="left">Reject the release and verify its trusted source</td>
+    </tr>
+    <tr>
+      <td align="left">Missing or modified files</td>
+      <td align="left">Review the integrity report</td>
+    </tr>
+    <tr>
+      <td align="left">Unexpected asset</td>
+      <td align="left">Investigate references and back up the asset</td>
+    </tr>
+    <tr>
+      <td align="left">Missing runtime marker</td>
+      <td align="left">Investigate existing theme integration</td>
+    </tr>
+    <tr>
+      <td align="left">Commit metadata absent</td>
+      <td align="left">Verify files against the reference release</td>
+    </tr>
+    <tr>
+      <td align="left">Concurrent operation rejected</td>
+      <td align="left">Wait for active maintenance to finish</td>
+    </tr>
+    <tr>
+      <td align="left">Rollback rejected</td>
+      <td align="left">Inspect recovery integrity and subsequent changes</td>
+    </tr>
+    <tr>
+      <td align="left">Recovery not confirmed</td>
+      <td align="left">Preserve recovery data and assess installation</td>
+    </tr>
+  </tbody>
+</table>
 
 Never remove recovery data solely to bypass an error.
 
