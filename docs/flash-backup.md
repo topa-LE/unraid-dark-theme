@@ -55,58 +55,58 @@ of the native Unraid WebGUI backup implementation.
 <table width="100%">
   <thead>
     <tr>
-      <th width="261">Feature</th>
-      <th width="576">Description</th>
+      <th width="350">Feature</th>
+      <th width="662">Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td width="261" align="left">Complete flash backup</td>
-      <td width="576" align="left">Includes hidden files and the <code>previous</code> directory</td>
+      <td width="350" align="left">Complete flash backup</td>
+      <td width="662" align="left">Includes hidden files and the <code>previous</code> directory</td>
     </tr>
     <tr>
-      <td width="261" align="left">Single-pass archive creation</td>
-      <td width="576" align="left">Uses ZIP with fast compression</td>
+      <td width="350" align="left">Single-pass archive creation</td>
+      <td width="662" align="left">Uses ZIP with fast compression</td>
     </tr>
     <tr>
-      <td width="261" align="left">Automatic storage selection</td>
-      <td width="576" align="left">Selects a suitable mounted destination with sufficient free space</td>
+      <td width="350" align="left">Automatic storage selection</td>
+      <td width="662" align="left">Selects a suitable mounted destination with sufficient free space</td>
     </tr>
     <tr>
-      <td width="261" align="left">Manual destination</td>
-      <td width="576" align="left">Allows an explicit supported destination</td>
+      <td width="350" align="left">Manual destination</td>
+      <td width="662" align="left">Allows an explicit supported destination</td>
     </tr>
     <tr>
-      <td width="261" align="left">Unique backup directory</td>
-      <td width="576" align="left">Preserves existing backup archives</td>
+      <td width="350" align="left">Unique backup directory</td>
+      <td width="662" align="left">Preserves existing backup archives</td>
     </tr>
     <tr>
-      <td width="261" align="left">Concurrent execution protection</td>
-      <td width="576" align="left">Uses a utility-specific lock</td>
+      <td width="350" align="left">Concurrent execution protection</td>
+      <td width="662" align="left">Uses a utility-specific lock</td>
     </tr>
     <tr>
-      <td width="261" align="left">Update safety checks</td>
-      <td width="576" align="left">Refuses execution when conflicting update conditions are detected</td>
+      <td width="350" align="left">Update safety checks</td>
+      <td width="662" align="left">Refuses execution when conflicting update conditions are detected</td>
     </tr>
     <tr>
-      <td width="261" align="left">Live progress</td>
-      <td width="576" align="left">Reports monitored phase status approximately every five seconds</td>
+      <td width="350" align="left">Live progress</td>
+      <td width="662" align="left">Reports monitored phase status approximately every five seconds</td>
     </tr>
     <tr>
-      <td width="261" align="left">Phase timeouts</td>
-      <td width="576" align="left">Applies independent limits to long-running operations</td>
+      <td width="350" align="left">Phase timeouts</td>
+      <td width="662" align="left">Applies independent limits to long-running operations</td>
     </tr>
     <tr>
-      <td width="261" align="left">Archive integrity</td>
-      <td width="576" align="left">Tests compressed archive contents</td>
+      <td width="350" align="left">Archive integrity</td>
+      <td width="662" align="left">Tests compressed archive contents</td>
     </tr>
     <tr>
-      <td width="261" align="left">SHA256 verification</td>
-      <td width="576" align="left">Generates and checks an archive checksum</td>
+      <td width="350" align="left">SHA256 verification</td>
+      <td width="662" align="left">Generates and checks an archive checksum</td>
     </tr>
     <tr>
-      <td width="261" align="left">Persistent success logs</td>
-      <td width="576" align="left">Saves execution and phase logs with successful backups</td>
+      <td width="350" align="left">Persistent success logs</td>
+      <td width="662" align="left">Saves execution and phase logs with successful backups</td>
     </tr>
   </tbody>
 </table>
@@ -170,7 +170,7 @@ operation runs locally on the Unraid server.
 
 ## Architecture
 
-<img src="images/flash-backup/architecture.svg" width="837" alt="Unraid Flash Backup Architecture">
+<img src="images/flash-backup/architecture.svg" width="1012" alt="Unraid Flash Backup Architecture">
 
 ## Storage selection
 
@@ -215,14 +215,14 @@ storage safety checks.
 
 ### Storage decision flow
 
-<img src="images/flash-backup/storage-selection.svg" width="837" alt="Backup Storage Selection">
+<img src="images/flash-backup/storage-selection.svg" width="1012" alt="Backup Storage Selection">
 
 ## Backup workflow
 
 The utility performs a safety preflight and destination selection,
 followed by five monitored backup phases.
 
-<img src="images/flash-backup/backup-workflow.svg" width="837" alt="Monitored Backup Workflow">
+<img src="images/flash-backup/backup-workflow.svg" width="1012" alt="Monitored Backup Workflow">
 
 Existing successful backup directories are preserved.
 
@@ -237,30 +237,30 @@ all five backup phases.
 <table width="100%">
   <thead>
     <tr>
-      <th width="261">Phase</th>
-      <th width="576">Time limit</th>
+      <th width="350">Phase</th>
+      <th width="662">Time limit</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td width="261" align="left">ZIP creation</td>
-      <td width="576" align="right">30 minutes</td>
+      <td width="350" align="left">ZIP creation</td>
+      <td width="662" align="right">30 minutes</td>
     </tr>
     <tr>
-      <td width="261" align="left">ZIP integrity test</td>
-      <td width="576" align="right">10 minutes</td>
+      <td width="350" align="left">ZIP integrity test</td>
+      <td width="662" align="right">10 minutes</td>
     </tr>
     <tr>
-      <td width="261" align="left">SHA256 generation</td>
-      <td width="576" align="right">10 minutes</td>
+      <td width="350" align="left">SHA256 generation</td>
+      <td width="662" align="right">10 minutes</td>
     </tr>
     <tr>
-      <td width="261" align="left">SHA256 verification</td>
-      <td width="576" align="right">10 minutes</td>
+      <td width="350" align="left">SHA256 verification</td>
+      <td width="662" align="right">10 minutes</td>
     </tr>
     <tr>
-      <td width="261" align="left">Storage synchronization</td>
-      <td width="576" align="right">5 minutes</td>
+      <td width="350" align="left">Storage synchronization</td>
+      <td width="662" align="right">5 minutes</td>
     </tr>
   </tbody>
 </table>
@@ -353,42 +353,42 @@ the same utility version, 1.1.0.
 <table width="100%">
   <thead>
     <tr>
-      <th width="261">Unraid release</th>
-      <th width="192">Utility</th>
-      <th width="192">Systems tested</th>
-      <th width="192">Result</th>
+      <th width="350">Unraid release</th>
+      <th width="220">Utility</th>
+      <th width="221">Systems tested</th>
+      <th width="221">Result</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td width="261" align="left">7.1.4</td>
-      <td width="192" align="left">1.1.0</td>
-      <td width="192" align="right">1</td>
-      <td width="192" align="left">PASS</td>
+      <td width="350" align="left">7.1.4</td>
+      <td width="220" align="left">1.1.0</td>
+      <td width="221" align="right">1</td>
+      <td width="221" align="left">PASS</td>
     </tr>
     <tr>
-      <td width="261" align="left">7.3.3</td>
-      <td width="192" align="left">1.1.0</td>
-      <td width="192" align="right">2</td>
-      <td width="192" align="left">PASS</td>
+      <td width="350" align="left">7.3.3</td>
+      <td width="220" align="left">1.1.0</td>
+      <td width="221" align="right">2</td>
+      <td width="221" align="left">PASS</td>
     </tr>
     <tr>
-      <td width="261" align="left">7.3.4</td>
-      <td width="192" align="left">1.1.0</td>
-      <td width="192" align="right">3</td>
-      <td width="192" align="left">PASS</td>
+      <td width="350" align="left">7.3.4</td>
+      <td width="220" align="left">1.1.0</td>
+      <td width="221" align="right">3</td>
+      <td width="221" align="left">PASS</td>
     </tr>
     <tr>
-      <td width="261" align="left">7.4.0</td>
-      <td width="192" align="left">1.1.0</td>
-      <td width="192" align="right">1</td>
-      <td width="192" align="left">PASS</td>
+      <td width="350" align="left">7.4.0</td>
+      <td width="220" align="left">1.1.0</td>
+      <td width="221" align="right">1</td>
+      <td width="221" align="left">PASS</td>
     </tr>
     <tr>
-      <td width="261" align="left"><strong>Total</strong></td>
-      <td width="192" align="left"><strong>1.1.0</strong></td>
-      <td width="192" align="right"><strong>7</strong></td>
-      <td width="192" align="left"><strong>7 successful runs</strong></td>
+      <td width="350" align="left"><strong>Total</strong></td>
+      <td width="220" align="left"><strong>1.1.0</strong></td>
+      <td width="221" align="right"><strong>7</strong></td>
+      <td width="221" align="left"><strong>7 successful runs</strong></td>
     </tr>
   </tbody>
 </table>
@@ -415,54 +415,54 @@ synchronization.
 <table width="100%">
   <thead>
     <tr>
-      <th width="261">Test</th>
-      <th width="192">Unraid version</th>
-      <th width="192">Reported archive size</th>
-      <th width="192">Duration</th>
+      <th width="350">Test</th>
+      <th width="220">Unraid version</th>
+      <th width="221">Reported archive size</th>
+      <th width="221">Duration</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td width="261" align="left">A</td>
-      <td width="192" align="left">7.4.0</td>
-      <td width="192" align="right">2.5G</td>
-      <td width="192" align="right">1m 38s</td>
+      <td width="350" align="left">A</td>
+      <td width="220" align="left">7.4.0</td>
+      <td width="221" align="right">2.5G</td>
+      <td width="221" align="right">1m 38s</td>
     </tr>
     <tr>
-      <td width="261" align="left">B</td>
-      <td width="192" align="left">7.1.4</td>
-      <td width="192" align="right">1.9G</td>
-      <td width="192" align="right">2m 05s</td>
+      <td width="350" align="left">B</td>
+      <td width="220" align="left">7.1.4</td>
+      <td width="221" align="right">1.9G</td>
+      <td width="221" align="right">2m 05s</td>
     </tr>
     <tr>
-      <td width="261" align="left">C</td>
-      <td width="192" align="left">7.3.4</td>
-      <td width="192" align="right">2.5G</td>
-      <td width="192" align="right">3m 14s</td>
+      <td width="350" align="left">C</td>
+      <td width="220" align="left">7.3.4</td>
+      <td width="221" align="right">2.5G</td>
+      <td width="221" align="right">3m 14s</td>
     </tr>
     <tr>
-      <td width="261" align="left">D</td>
-      <td width="192" align="left">7.3.4</td>
-      <td width="192" align="right">2.4G</td>
-      <td width="192" align="right">3m 25s</td>
+      <td width="350" align="left">D</td>
+      <td width="220" align="left">7.3.4</td>
+      <td width="221" align="right">2.4G</td>
+      <td width="221" align="right">3m 25s</td>
     </tr>
     <tr>
-      <td width="261" align="left">E</td>
-      <td width="192" align="left">7.3.3</td>
-      <td width="192" align="right">2.5G</td>
-      <td width="192" align="right">4m 05s</td>
+      <td width="350" align="left">E</td>
+      <td width="220" align="left">7.3.3</td>
+      <td width="221" align="right">2.5G</td>
+      <td width="221" align="right">4m 05s</td>
     </tr>
     <tr>
-      <td width="261" align="left">F</td>
-      <td width="192" align="left">7.3.3</td>
-      <td width="192" align="right">2.4G</td>
-      <td width="192" align="right">7m 01s</td>
+      <td width="350" align="left">F</td>
+      <td width="220" align="left">7.3.3</td>
+      <td width="221" align="right">2.4G</td>
+      <td width="221" align="right">7m 01s</td>
     </tr>
     <tr>
-      <td width="261" align="left">G</td>
-      <td width="192" align="left">7.3.4</td>
-      <td width="192" align="right">2.5G</td>
-      <td width="192" align="right">8m 21s</td>
+      <td width="350" align="left">G</td>
+      <td width="220" align="left">7.3.4</td>
+      <td width="221" align="right">2.5G</td>
+      <td width="221" align="right">8m 21s</td>
     </tr>
   </tbody>
 </table>
@@ -473,42 +473,42 @@ synchronization.
 <table width="100%">
   <thead>
     <tr>
-      <th width="261">Metric</th>
-      <th width="576">Observed result</th>
+      <th width="350">Metric</th>
+      <th width="662">Observed result</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td width="261" align="left">Successful production runs</td>
-      <td width="576" align="right">7</td>
+      <td width="350" align="left">Successful production runs</td>
+      <td width="662" align="right">7</td>
     </tr>
     <tr>
-      <td width="261" align="left">Tested Unraid versions</td>
-      <td width="576" align="right">4</td>
+      <td width="350" align="left">Tested Unraid versions</td>
+      <td width="662" align="right">4</td>
     </tr>
     <tr>
-      <td width="261" align="left">Completed monitored phases</td>
-      <td width="576" align="right">35 of 35</td>
+      <td width="350" align="left">Completed monitored phases</td>
+      <td width="662" align="right">35 of 35</td>
     </tr>
     <tr>
-      <td width="261" align="left">Timeouts during these runs</td>
-      <td width="576" align="right">0</td>
+      <td width="350" align="left">Timeouts during these runs</td>
+      <td width="662" align="right">0</td>
     </tr>
     <tr>
-      <td width="261" align="left">Fastest measured run</td>
-      <td width="576" align="right">1m 38s</td>
+      <td width="350" align="left">Fastest measured run</td>
+      <td width="662" align="right">1m 38s</td>
     </tr>
     <tr>
-      <td width="261" align="left">Slowest measured run</td>
-      <td width="576" align="right">8m 21s</td>
+      <td width="350" align="left">Slowest measured run</td>
+      <td width="662" align="right">8m 21s</td>
     </tr>
     <tr>
-      <td width="261" align="left">Mean measured duration</td>
-      <td width="576" align="right">Approximately 4m 16s</td>
+      <td width="350" align="left">Mean measured duration</td>
+      <td width="662" align="right">Approximately 4m 16s</td>
     </tr>
     <tr>
-      <td width="261" align="left">Median measured duration</td>
-      <td width="576" align="right">3m 25s</td>
+      <td width="350" align="left">Median measured duration</td>
+      <td width="662" align="right">3m 25s</td>
     </tr>
   </tbody>
 </table>
@@ -551,46 +551,46 @@ relevant failure logs before rebooting because `/tmp` is volatile.
 <table width="100%">
   <thead>
     <tr>
-      <th width="261">Symptom</th>
-      <th width="576">Recommended action</th>
+      <th width="350">Symptom</th>
+      <th width="662">Recommended action</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td width="261" align="left">No eligible destination</td>
-      <td width="576" align="left">Check mounted storage and available space</td>
+      <td width="350" align="left">No eligible destination</td>
+      <td width="662" align="left">Check mounted storage and available space</td>
     </tr>
     <tr>
-      <td width="261" align="left">Insufficient free space</td>
-      <td width="576" align="left">Select another supported destination</td>
+      <td width="350" align="left">Insufficient free space</td>
+      <td width="662" align="left">Select another supported destination</td>
     </tr>
     <tr>
-      <td width="261" align="left">Update staging detected</td>
-      <td width="576" align="left">Investigate the pending update state</td>
+      <td width="350" align="left">Update staging detected</td>
+      <td width="662" align="left">Investigate the pending update state</td>
     </tr>
     <tr>
-      <td width="261" align="left">Backup lock held</td>
-      <td width="576" align="left">Check whether another utility instance is running</td>
+      <td width="350" align="left">Backup lock held</td>
+      <td width="662" align="left">Check whether another utility instance is running</td>
     </tr>
     <tr>
-      <td width="261" align="left">ZIP entry count unchanged</td>
-      <td width="576" align="left">Allow the current large file to finish</td>
+      <td width="350" align="left">ZIP entry count unchanged</td>
+      <td width="662" align="left">Allow the current large file to finish</td>
     </tr>
     <tr>
-      <td width="261" align="left">Phase timeout</td>
-      <td width="576" align="left">Inspect the relevant phase log and storage health</td>
+      <td width="350" align="left">Phase timeout</td>
+      <td width="662" align="left">Inspect the relevant phase log and storage health</td>
     </tr>
     <tr>
-      <td width="261" align="left">ZIP integrity failure</td>
-      <td width="576" align="left">Do not use the incomplete archive</td>
+      <td width="350" align="left">ZIP integrity failure</td>
+      <td width="662" align="left">Do not use the incomplete archive</td>
     </tr>
     <tr>
-      <td width="261" align="left">SHA256 mismatch</td>
-      <td width="576" align="left">Do not trust the archive; investigate storage or transfer errors</td>
+      <td width="350" align="left">SHA256 mismatch</td>
+      <td width="662" align="left">Do not trust the archive; investigate storage or transfer errors</td>
     </tr>
     <tr>
-      <td width="261" align="left">Log persistence warning</td>
-      <td width="576" align="left">Preserve available logs and review the destination</td>
+      <td width="350" align="left">Log persistence warning</td>
+      <td width="662" align="left">Preserve available logs and review the destination</td>
     </tr>
   </tbody>
 </table>
